@@ -61,7 +61,7 @@ No es necesario instalar Apache, PHP ni MySQL.
 1. Clonar el repositorio:
 
    ```bash
-   git clone https://github.com/<usuario>/proyecto-logistica.git
+   git clone https://github.com/walmeydaq/proyecto-logistica.git
    cd proyecto-logistica
    ```
 
