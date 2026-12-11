@@ -1,0 +1,9 @@
+# Variables de entorno con credenciales reales (NO subir a GitHub)
+.env
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

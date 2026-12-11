@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logística Integral Perú - Sistema de gestión de envíos</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f8; color: #1f2937; }
+    header { background: #0b3d91; color: #fff; padding: 28px 40px; }
+    header h1 { margin: 0; font-size: 28px; }
+    header p { margin: 6px 0 0; opacity: .85; }
+    main { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .card { background: #fff; border-radius: 10px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .card h2 { margin-top: 0; color: #0b3d91; }
+    ul { line-height: 1.8; }
+    .btn { display: inline-block; margin-top: 12px; background: #f59e0b; color: #1f2937; padding: 12px 24px;
+           border-radius: 6px; text-decoration: none; font-weight: bold; }
+    .btn:hover { background: #d97706; color: #fff; }
+    footer { text-align: center; color: #6b7280; font-size: 13px; margin: 40px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Logística Integral Perú</h1>
+    <p>Sistema de gestión de envíos</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Bienvenido al sistema de gestión de envíos</h2>
+      <p>
+        Logística Integral Perú se dedica a la distribución de mercancías a nivel nacional.
+        Este sistema web permite consultar los envíos registrados, su origen, destino, peso,
+        costo y estado actual.
+      </p>
+      <ul>
+        <li>Servidor web: Apache + PHP 8.4 (imagen personalizada <code>logistica-web:1.0</code>)</li>
+        <li>Base de datos: MySQL 8.4 (<code>logistica_db</code>)</li>
+        <li>Ambiente automatizado con Docker Compose</li>
+      </ul>
+      <a class="btn" href="envios.php">Consultar envíos &rarr;</a>
+    </div>
+  </main>
+
+  <footer>Herramientas de Desarrollo &middot; Evaluación final &middot; 2026</footer>
+</body>
+</html>

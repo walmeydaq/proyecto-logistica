@@ -1,0 +1,15 @@
+# Archivos que NO se envían al contexto de construcción de la imagen
+.git
+.gitignore
+.env
+.env.example
+*.md
+compose.yaml
+docker-compose*.yml
+database/
+evidencias/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

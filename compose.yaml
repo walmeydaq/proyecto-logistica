@@ -1,0 +1,62 @@
+# Ambiente de desarrollo - Logística Integral Perú
+# Levantar con: docker compose up -d --build
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: logistica-web:1.0
+    container_name: web-logistica
+    ports:
+      - "${WEB_PORT:-8090}:80"
+    volumes:
+      - ./www:/var/www/html          # Bind mount: código fuente local
+    environment:
+      DB_HOST: mysql                 # Nombre del servicio MySQL en la red Docker
+      DB_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    depends_on:
+      mysql:
+        condition: service_healthy   # Espera a que MySQL esté saludable
+    networks:
+      - logistica-network
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.4
+    container_name: mysql-logistica
+    ports:
+      - "${MYSQL_PORT:-3308}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: America/Lima
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - logistica-data:/var/lib/mysql                                   # Volumen nombrado: persistencia
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro    # Script de inicialización
+    healthcheck:
+      # Se conecta por TCP con el usuario de la aplicación: solo responde
+      # cuando MySQL terminó de inicializar y acepta conexiones reales.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u $${MYSQL_USER} -p$${MYSQL_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - logistica-network
+    restart: unless-stopped
+
+networks:
+  logistica-network:
+    name: logistica-network
+    driver: bridge
+
+volumes:
+  logistica-data:
+    name: logistica-data
