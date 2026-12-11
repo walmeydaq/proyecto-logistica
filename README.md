@@ -26,8 +26,7 @@ proyecto-logistica/
 ├── compose.yaml        # Servicios web y mysql, red, volumen, healthcheck
 ├── .dockerignore       # Archivos excluidos del contexto de build
 ├── .gitignore          # Excluye .env del repositorio
-├── .env.example        # Plantilla de variables de entorno
-├── .env                # Variables reales (NO se sube a GitHub)
+├── .env                # Variables reales
 ├── README.md
 ├── database/
 │   └── init.sql        # Tabla envios + 10 registros iniciales
